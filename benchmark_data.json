@@ -1,88 +1,757 @@
 {
   "survey_metadata": {
-    "title": "Open-Source Electric Vehicle Powertrain Simulation Survey",
+    "title": "Open-Source EV Powertrain Simulation Survey (50 Repositories)",
     "date": "2026-11-27",
-    "scope": "Comparative benchmark data across open-source EV powertrain simulation implementations on GitHub"
-  },
-  "models": {
-    "dynamic_ode_simulink_model": {
-      "repository": "anshika-lang/ev-powertrain-simulation",
-      "architecture": "Forward-facing dynamic",
-      "platform": "MATLAB / Simulink",
-      "vehicle_params": {
-        "curb_mass_kg": 1750,
-        "payload_kg": 150,
-        "cd": 0.24,
-        "frontal_area_m2": 2.22,
-        "crr": 0.011,
-        "gear_ratio": 9.0,
-        "battery_capacity_kwh": 60.0,
-        "battery_voltage_nom_v": 400.0,
-        "motor_peak_power_kw": 150.0,
-        "motor_peak_torque_nm": 310.0
-      },
-      "results": {
-        "wltp_class_3": {
-          "cycle_distance_km": 23.26,
-          "duration_s": 1800,
-          "net_energy_kwh": 3.027,
-          "specific_energy_kwh_per_100km": 13.03,
-          "specific_energy_wh_per_km": 130.3,
-          "regen_recovery_ratio_pct": 54.8,
-          "estimated_pack_range_km": 460.5,
-          "average_motor_efficiency_pct": 93.4,
-          "average_inverter_efficiency_pct": 97.2,
-          "speed_tracking_rmse_kmh": 0.042
-        },
-        "ftp_75": {
-          "cycle_distance_km": 17.77,
-          "duration_s": 1874,
-          "net_energy_kwh": 1.619,
-          "specific_energy_kwh_per_100km": 9.12,
-          "specific_energy_wh_per_km": 91.2,
-          "regen_recovery_ratio_pct": 68.2,
-          "estimated_pack_range_km": 658.0,
-          "average_motor_efficiency_pct": 91.8,
-          "average_inverter_efficiency_pct": 96.5,
-          "speed_tracking_rmse_kmh": 0.038
-        },
-        "us06": {
-          "cycle_distance_km": 12.89,
-          "duration_s": 596,
-          "net_energy_kwh": 2.626,
-          "specific_energy_kwh_per_100km": 20.40,
-          "specific_energy_wh_per_km": 204.0,
-          "regen_recovery_ratio_pct": 38.4,
-          "estimated_pack_range_km": 294.1,
-          "average_motor_efficiency_pct": 94.1,
-          "average_inverter_efficiency_pct": 97.6,
-          "speed_tracking_rmse_kmh": 0.065
-        }
-      }
+    "total_repositories": 50,
+    "category_breakdown": {
+      "Physical / Acausal (Simscape)": 6,
+      "Forward-Facing BEV Powertrain": 19,
+      "Reference Collection / Benchmarks": 1,
+      "Backward-Facing / Quasi-Static": 4,
+      "Battery ECM / BMS / Thermal": 3,
+      "HEV / FCEV Energy Management": 12,
+      "Motor Drive / Control": 5
     },
-    "fastsim_nrel_reference": {
-      "repository": "NatLabRockies/fastsim",
-      "architecture": "Backward-facing quasi-static",
-      "platform": "Python / Rust",
-      "vehicle_params": {
-        "curb_mass_kg": 1650,
-        "battery_capacity_kwh": 60.0,
-        "motor_peak_power_kw": 150.0
-      },
-      "results": {
-        "wltp_class_3": {
-          "specific_energy_kwh_per_100km": 13.40,
-          "regen_recovery_ratio_pct": 52.1
-        },
-        "ftp_75": {
-          "specific_energy_kwh_per_100km": 9.45,
-          "regen_recovery_ratio_pct": 65.0
-        },
-        "us06": {
-          "specific_energy_kwh_per_100km": 21.10,
-          "regen_recovery_ratio_pct": 36.2
-        }
-      }
+    "language_breakdown": {
+      "MATLAB": 29,
+      "Jupyter Notebook": 2,
+      "HTML": 1,
+      "Unknown": 14,
+      "Rust": 1,
+      "C++": 1,
+      "TypeScript": 1,
+      "Python": 1
+    },
+    "license_breakdown": {
+      "NOASSERTION": 7,
+      "MIT": 11,
+      "BSD-3-Clause": 1,
+      "Apache-2.0": 2,
+      "None": 25,
+      "LGPL-3.0": 1,
+      "GPL-3.0": 1,
+      "CC0-1.0": 1,
+      "GPL-2.0": 1
     }
-  }
+  },
+  "repositories": [
+    {
+      "full_name": "mathworks/Simscape-Battery-Electric-Vehicle-Model",
+      "html_url": "https://github.com/mathworks/Simscape-Battery-Electric-Vehicle-Model",
+      "description": "A Battery Electric Vehicle (BEV) model in Simscape for longitudinal powertrain analysis",
+      "language": "MATLAB",
+      "stargazers_count": 163,
+      "forks_count": 40,
+      "license": "NOASSERTION",
+      "updated_at": "2026-10-26",
+      "topics": [
+        "automotive",
+        "electric-vehicles",
+        "matlab",
+        "simscape",
+        "simulation",
+        "simulink"
+      ],
+      "category": "Physical / Acausal (Simscape)"
+    },
+    {
+      "full_name": "StephanRhode/py-algorithms-4-automotive-engineering",
+      "html_url": "https://github.com/StephanRhode/py-algorithms-4-automotive-engineering",
+      "description": "This repository contains jupyter notebooks and python code for KIT course: Python Algorithms for Automotive Engineering",
+      "language": "Jupyter Notebook",
+      "stargazers_count": 87,
+      "forks_count": 116,
+      "license": "MIT",
+      "updated_at": "2026-11-12",
+      "topics": [
+        "python"
+      ],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "mathworks/Simscape-Hybrid-Electric-Vehicle-Model",
+      "html_url": "https://github.com/mathworks/Simscape-Hybrid-Electric-Vehicle-Model",
+      "description": "A Power-Split Hybrid Electric Vehicle (HEV) model in Simscape",
+      "language": "HTML",
+      "stargazers_count": 82,
+      "forks_count": 18,
+      "license": "NOASSERTION",
+      "updated_at": "2026-11-01",
+      "topics": [
+        "automotive",
+        "electric-vehicles",
+        "hybrid-vehicles",
+        "matlab",
+        "simscape",
+        "simulation",
+        "simulink",
+        "stateflow"
+      ],
+      "category": "Physical / Acausal (Simscape)"
+    },
+    {
+      "full_name": "mathworks/EV-with-MATLAB-and-Simulink",
+      "html_url": "https://github.com/mathworks/EV-with-MATLAB-and-Simulink",
+      "description": "Collection of MATLAB and Simulink resources for students, educators, and researchers interested in electric vehicles and related systems and subsystems. ",
+      "language": "Unknown",
+      "stargazers_count": 77,
+      "forks_count": 13,
+      "license": "BSD-3-Clause",
+      "updated_at": "2026-11-22",
+      "topics": [
+        "automatic-driving",
+        "battery",
+        "efficiency",
+        "electric-vehicles",
+        "engineered-systems",
+        "fuel-cell",
+        "mbd",
+        "mbse",
+        "model-based-design",
+        "model-based-system-engineering",
+        "optimization",
+        "power-electronics",
+        "powertra",
+        "thermal-management",
+        "vehicle-dynamics"
+      ],
+      "category": "Reference Collection / Benchmarks"
+    },
+    {
+      "full_name": "NatLabRockies/fastsim",
+      "html_url": "https://github.com/NatLabRockies/fastsim",
+      "description": "FASTSim (Future Automotive Systems Technology Simulator) is a vehicle simulation tool for evaluating the efficiency and performance of on-road vehicles",
+      "language": "Rust",
+      "stargazers_count": 68,
+      "forks_count": 21,
+      "license": "Apache-2.0",
+      "updated_at": "2026-11-18",
+      "topics": [],
+      "category": "Backward-Facing / Quasi-Static"
+    },
+    {
+      "full_name": "mathworks/Fuel-Cell-Vehicle-Model-Simscape",
+      "html_url": "https://github.com/mathworks/Fuel-Cell-Vehicle-Model-Simscape",
+      "description": "Fuel cell electric vehicle with battery model and cooling system.",
+      "language": "MATLAB",
+      "stargazers_count": 63,
+      "forks_count": 13,
+      "license": "NOASSERTION",
+      "updated_at": "2026-11-02",
+      "topics": [],
+      "category": "Physical / Acausal (Simscape)"
+    },
+    {
+      "full_name": "ks-santosh/MiniBMS",
+      "html_url": "https://github.com/ks-santosh/MiniBMS",
+      "description": "Simulink model of a battery management system for electric vehicles, featuring SoC calculation, fault detection, voltage and temperature monitoring, and state management.",
+      "language": "MATLAB",
+      "stargazers_count": 62,
+      "forks_count": 8,
+      "license": "MIT",
+      "updated_at": "2026-11-16",
+      "topics": [
+        "battery",
+        "battery-management-system",
+        "bms",
+        "electric-vehicle",
+        "matlab",
+        "simulation",
+        "simulink",
+        "state-of-charge"
+      ],
+      "category": "Battery ECM / BMS / Thermal"
+    },
+    {
+      "full_name": "simscape/Electric-Vehicle-Simscape",
+      "html_url": "https://github.com/simscape/Electric-Vehicle-Simscape",
+      "description": "This repository show you how to model an automotive battery electric vehicle (BEV) for range estimation and battery sizing.",
+      "language": "MATLAB",
+      "stargazers_count": 41,
+      "forks_count": 9,
+      "license": "NOASSERTION",
+      "updated_at": "2026-11-15",
+      "topics": [],
+      "category": "Physical / Acausal (Simscape)"
+    },
+    {
+      "full_name": "yeoleparesh/HEV_Rule_based",
+      "html_url": "https://github.com/yeoleparesh/HEV_Rule_based",
+      "description": "Rule based strategy for energy management of Hybrid Electric Vehicle in Simulink",
+      "language": "Unknown",
+      "stargazers_count": 40,
+      "forks_count": 8,
+      "license": "None",
+      "updated_at": "2026-04-24",
+      "topics": [],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "kanechew/Hybrid-Electric-Vehicles",
+      "html_url": "https://github.com/kanechew/Hybrid-Electric-Vehicles",
+      "description": "Simulation of performance and efficinecy of a hybrid electric vehicle",
+      "language": "Unknown",
+      "stargazers_count": 33,
+      "forks_count": 15,
+      "license": "None",
+      "updated_at": "2026-09-30",
+      "topics": [
+        "matlab",
+        "optimization",
+        "simulink"
+      ],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "AntiLibrary5/PHEV-modeling-MATLAB",
+      "html_url": "https://github.com/AntiLibrary5/PHEV-modeling-MATLAB",
+      "description": "This repo contains the relevant MATLAB code to model and design powertrain for a PHEV and to that extent; it involves finding the power required and energy consumption for a glider vehicle, a conventional vehicle and a full electric vehicle and sizing components optimally. Components like engine, motor, battery pack are modelled individually then combined together as a complete powertrain.",
+      "language": "MATLAB",
+      "stargazers_count": 24,
+      "forks_count": 2,
+      "license": "None",
+      "updated_at": "2026-11-17",
+      "topics": [],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "anupam2690/Electric-Vehicle-Powertrain-Modelling",
+      "html_url": "https://github.com/anupam2690/Electric-Vehicle-Powertrain-Modelling",
+      "description": "Model Nissan Leaf in MATLAB Simulink to plot the Wheel Torque, Wheel Speed, Motor Torque, Motor Speed and Battery Current ",
+      "language": "MATLAB",
+      "stargazers_count": 20,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2025-05-23",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "TUMFTM/Eco_Driving_Toolbox_for_BEVs",
+      "html_url": "https://github.com/TUMFTM/Eco_Driving_Toolbox_for_BEVs",
+      "description": "Eco-driving toolbox for battery electric vehicles using detailed loss models",
+      "language": "MATLAB",
+      "stargazers_count": 20,
+      "forks_count": 1,
+      "license": "LGPL-3.0",
+      "updated_at": "2026-10-24",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "smohiudd/drivecycle",
+      "html_url": "https://github.com/smohiudd/drivecycle",
+      "description": "Simulate trajectories, drive cycles and state of charge for battery electric vehicles.",
+      "language": "Jupyter Notebook",
+      "stargazers_count": 18,
+      "forks_count": 2,
+      "license": "GPL-3.0",
+      "updated_at": "2026-10-06",
+      "topics": [
+        "drivecycle",
+        "electric-vehicles",
+        "energy-consumption",
+        "transit"
+      ],
+      "category": "Backward-Facing / Quasi-Static"
+    },
+    {
+      "full_name": "Robertorocco/fchev-optimal-control",
+      "html_url": "https://github.com/Robertorocco/fchev-optimal-control",
+      "description": "A real-time energy management strategy for Fuel-Cell Hybrid Electric Vehicles using Model Predictive Control (MPC) to minimize total operating cost by optimally managing the power-split between the fuel cell and battery.",
+      "language": "MATLAB",
+      "stargazers_count": 16,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-07-17",
+      "topics": [],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "simscape/Optimize-BEV-Thermal-Management-with-Simscape",
+      "html_url": "https://github.com/simscape/Optimize-BEV-Thermal-Management-with-Simscape",
+      "description": "Battery electric vehicle (BEV) model with a thermal management system for optimization workflows.",
+      "language": "MATLAB",
+      "stargazers_count": 16,
+      "forks_count": 6,
+      "license": "NOASSERTION",
+      "updated_at": "2026-11-15",
+      "topics": [],
+      "category": "Physical / Acausal (Simscape)"
+    },
+    {
+      "full_name": "AntiLibrary5/BEV-modeling-MATLAB",
+      "html_url": "https://github.com/AntiLibrary5/BEV-modeling-MATLAB",
+      "description": "This repo contains the MATLAB code for component sizing of a battery electric vehicle (BEV) powertrain. This involves sizing the motor to meet the power requirements and sizing the battery capacity for range requirement which fulfills the battery power requirement. See Report.pdf ",
+      "language": "MATLAB",
+      "stargazers_count": 12,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2024-07-11",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "arunesh333/LiIon_Battery_SOC_EKF_Estimation_MATLAB",
+      "html_url": "https://github.com/arunesh333/LiIon_Battery_SOC_EKF_Estimation_MATLAB",
+      "description": "This project models a Li-ion battery using a first-order Thevenin equivalent circuit and applies EKF for real-time SOC estimation. Designed for Battery Management System (BMS) applications in Electric Vehicles (EVs), with validation against Coulomb Counting and real-world dataset inputs (voltage, current, temperature).",
+      "language": "MATLAB",
+      "stargazers_count": 11,
+      "forks_count": 1,
+      "license": "None",
+      "updated_at": "2026-09-30",
+      "topics": [],
+      "category": "Battery ECM / BMS / Thermal"
+    },
+    {
+      "full_name": "martinsadab/A-Predictive-Torque-Demand-Approach-for-Energy-Management-in-Dual-Motor-BEVs",
+      "html_url": "https://github.com/martinsadab/A-Predictive-Torque-Demand-Approach-for-Energy-Management-in-Dual-Motor-BEVs",
+      "description": "In this project a nonlinear model predictive controller was designed to optimally distribute torque in a 2 motor battery electric vehicle.",
+      "language": "MATLAB",
+      "stargazers_count": 11,
+      "forks_count": 3,
+      "license": "MIT",
+      "updated_at": "2026-07-03",
+      "topics": [],
+      "category": "Motor Drive / Control"
+    },
+    {
+      "full_name": "vishwajithsubbu/Hybrid-Electric-Vehicle-HEV-Simulation-and-Monitoring-System",
+      "html_url": "https://github.com/vishwajithsubbu/Hybrid-Electric-Vehicle-HEV-Simulation-and-Monitoring-System",
+      "description": "This project simulates the working principle of a Hybrid Electric Vehicle (HEV) by combining an internal combustion engine and an electric motor. The simulation demonstrates power flow, battery charging, regenerative braking, and driving modes.",
+      "language": "Unknown",
+      "stargazers_count": 10,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-05-24",
+      "topics": [],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "rohit5584/48V-35Ah-Li-Ion-NMC-Battery-Pack-Modeling-and-Simulation-using-MATLAB-Simulink-for-Electric-Vehicles",
+      "html_url": "https://github.com/rohit5584/48V-35Ah-Li-Ion-NMC-Battery-Pack-Modeling-and-Simulation-using-MATLAB-Simulink-for-Electric-Vehicles",
+      "description": "This project models a 48V / 35Ah Lithium-Ion NMC battery pack using MATLAB Simulink, focusing on SOC estimation via Coulomb counting and EV drive cycle simulation. It demonstrates BMS fundamentals and real-time simulation for electric vehicle applications.",
+      "language": "MATLAB",
+      "stargazers_count": 8,
+      "forks_count": 2,
+      "license": "NOASSERTION",
+      "updated_at": "2026-10-20",
+      "topics": [],
+      "category": "Battery ECM / BMS / Thermal"
+    },
+    {
+      "full_name": "egp5/electric_vehicle_simulation",
+      "html_url": "https://github.com/egp5/electric_vehicle_simulation",
+      "description": "Finding the traction energy for an electric vehicle by Matlab Simulink simulation ",
+      "language": "Unknown",
+      "stargazers_count": 6,
+      "forks_count": 0,
+      "license": "MIT",
+      "updated_at": "2023-05-11",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "MaiAkram/Hybrid-Electric-Vehicle-Powering-Source-Using-Neural-Network",
+      "html_url": "https://github.com/MaiAkram/Hybrid-Electric-Vehicle-Powering-Source-Using-Neural-Network",
+      "description": "Hybrid Electric Vehicle Powering Source Using Artificial Neural Network on MATLAB and Simulink",
+      "language": "MATLAB",
+      "stargazers_count": 6,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2025-11-01",
+      "topics": [],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "wujingwei1995gmail/simulation-model-of-P2-Structure-hybrid-electric-vehicle-model-based-on-Simulink",
+      "html_url": "https://github.com/wujingwei1995gmail/simulation-model-of-P2-Structure-hybrid-electric-vehicle-model-based-on-Simulink",
+      "description": "simulation model of P2 Structure hybrid electric vehicle model based on Simulink",
+      "language": "Unknown",
+      "stargazers_count": 6,
+      "forks_count": 0,
+      "license": "CC0-1.0",
+      "updated_at": "2024-11-06",
+      "topics": [
+        "matlab",
+        "simulink",
+        "vehicle"
+      ],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "Mahfuzmania/EV-Powertrain-Simulation",
+      "html_url": "https://github.com/Mahfuzmania/EV-Powertrain-Simulation",
+      "description": "Simulation of Electric Vehicle powertrain performance with variable battery sizing configurations using MATLAB/Simulink.",
+      "language": "MATLAB",
+      "stargazers_count": 5,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-09-30",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "maro-michailidou/Modelling-of-Electric-Vehicle-with-Simulink",
+      "html_url": "https://github.com/maro-michailidou/Modelling-of-Electric-Vehicle-with-Simulink",
+      "description": "A Modelling simulation of an Electric Vehicle made in MATLAB with Simulink",
+      "language": "Unknown",
+      "stargazers_count": 5,
+      "forks_count": 0,
+      "license": "MIT",
+      "updated_at": "2026-08-12",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "Osmanaaltay/Energy-Management-Strategy-For-FCHEV",
+      "html_url": "https://github.com/Osmanaaltay/Energy-Management-Strategy-For-FCHEV",
+      "description": "Energy Management System Design for Fuel Cell Hybrid Electric Vehicle in Simulink Environment",
+      "language": "MATLAB",
+      "stargazers_count": 5,
+      "forks_count": 1,
+      "license": "None",
+      "updated_at": "2026-06-16",
+      "topics": [],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "atharvaajaynikam4601-netizen/EV-Powertrain-Dynamics-Battery-Electrical-Thermal-Modeling-and-SOC-Estimation-using-Kalman-Filter-",
+      "html_url": "https://github.com/atharvaajaynikam4601-netizen/EV-Powertrain-Dynamics-Battery-Electrical-Thermal-Modeling-and-SOC-Estimation-using-Kalman-Filter-",
+      "description": "This project provides a numerical framework for estimating the energy consumption of a Battery Electric Vehicle (BEV) through a backward-facing modeling approach. The simulation is built on the fundamental tractive force requirements, accounting for aerodynamic drag, rolling resistance, and inertial loads.",
+      "language": "MATLAB",
+      "stargazers_count": 4,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-09-15",
+      "topics": [],
+      "category": "Backward-Facing / Quasi-Static"
+    },
+    {
+      "full_name": "mostafamoh111/Torque-Vectoring-For-Electric-Vehicles",
+      "html_url": "https://github.com/mostafamoh111/Torque-Vectoring-For-Electric-Vehicles",
+      "description": "This project involves controlling two induction motors using FOC on a Texas Instruments DSP C2000. It includes MATLAB simulation, Ackermann model, torque vectoring for vehicle stability, and a sensorless FOC using MRAS.",
+      "language": "Unknown",
+      "stargazers_count": 4,
+      "forks_count": 1,
+      "license": "None",
+      "updated_at": "2025-11-03",
+      "topics": [],
+      "category": "Motor Drive / Control"
+    },
+    {
+      "full_name": "raviteja091/Parallel-HEV-Simulation",
+      "html_url": "https://github.com/raviteja091/Parallel-HEV-Simulation",
+      "description": "MATLAB Simulink model of a Parallel Hybrid Electric Vehicle (HEV) with ICE, electric motor, battery, driveline, and control strategy. Includes model files, MATLAB scripts, and documentation",
+      "language": "MATLAB",
+      "stargazers_count": 4,
+      "forks_count": 0,
+      "license": "MIT",
+      "updated_at": "2026-04-12",
+      "topics": [],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "UBCFormulaElectric/sim",
+      "html_url": "https://github.com/UBCFormulaElectric/sim",
+      "description": "Simulations for UBC Formula Electric Vehicle",
+      "language": "MATLAB",
+      "stargazers_count": 4,
+      "forks_count": 2,
+      "license": "None",
+      "updated_at": "2026-10-21",
+      "topics": [
+        "formulasae",
+        "formulastudent",
+        "matlab",
+        "simulink",
+        "vehicle-simulation"
+      ],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "pratikshyaM0212/Power-Management-Strategy-of-an-Electric-Drive-System",
+      "html_url": "https://github.com/pratikshyaM0212/Power-Management-Strategy-of-an-Electric-Drive-System",
+      "description": "Implementation of Fuzzy Logic Control on vehicle powertrain for power management and improving state-of-health of battery using Forward Driving and Voltage matching Technique. Work has been done using MATLAB-Simulink using ",
+      "language": "Unknown",
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "license": "GPL-2.0",
+      "updated_at": "2025-11-03",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "Diddi-RamaKrishna/HEV-with-FLC-switching",
+      "html_url": "https://github.com/Diddi-RamaKrishna/HEV-with-FLC-switching",
+      "description": "Hybrid Electric Vehicle with Fuzzy Logic Controller in mat;ab simulink",
+      "language": "MATLAB",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2025-04-25",
+      "topics": [],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "eddy-brde/openxiledu",
+      "html_url": "https://github.com/eddy-brde/openxiledu",
+      "description": "OpenXilEdu is a free educational project built on OpenXilEnv. It bundles a real EV powertrain simulation (motor, battery, transmission, dynamics) with an Arduino accelerator pedal and live 3D visualization (esmini) \u2014 download it, set it up, move the slider, and watch a simulated EV drive an oval track.",
+      "language": "C++",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "license": "Apache-2.0",
+      "updated_at": "2026-08-24",
+      "topics": [
+        "arduino",
+        "automotive",
+        "educational",
+        "electronics",
+        "hardware-in-the-loop",
+        "learning",
+        "openxilenv",
+        "programming",
+        "simulation",
+        "software-in-the-loop"
+      ],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "Koushik1996/Battery-Electric-Vehicle-Modeling",
+      "html_url": "https://github.com/Koushik1996/Battery-Electric-Vehicle-Modeling",
+      "description": "The project focuses on modelling and simulating longitudinal vehicle dynamics required for energy consumption and range estimation. This project is part of the skill-lync course module: \"Introduction to Hybrid Electric Vehicle using MATLAB and Simulink\".",
+      "language": "MATLAB",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-03-18",
+      "topics": [
+        "bev",
+        "energyconsumption",
+        "longitudinalvehicledynamics",
+        "range"
+      ],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "lorenzovadacca/Sizing-of-a-power-conversion-system-for-xEV",
+      "html_url": "https://github.com/lorenzovadacca/Sizing-of-a-power-conversion-system-for-xEV",
+      "description": "Simulation and control of an EV powertrain featuring a bidirectional DC/DC boost converter and an IPM synchronous motor drive (FOC, MTPA, and Field Weakening). Models battery dynamics, inverter limits, and full system transients under driving cycles. Built and validated in MATLAB & Simulink.",
+      "language": "MATLAB",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-11-05",
+      "topics": [],
+      "category": "Motor Drive / Control"
+    },
+    {
+      "full_name": "mwasib01/series-hybrid-powertrain-model",
+      "html_url": "https://github.com/mwasib01/series-hybrid-powertrain-model",
+      "description": "MATLAB/Simulink model of a Series Hybrid Electric Vehicle (SHEV) with rule-based energy management, battery SOC estimation, fuel consumption and emission analysis.",
+      "language": "MATLAB",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-10-18",
+      "topics": [
+        "battery-modeling",
+        "control-systems",
+        "energy-management",
+        "hev",
+        "matlab",
+        "powertrain",
+        "ricardo",
+        "simulink",
+        "soc-estimation",
+        "vehicle-dynamics"
+      ],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "PiyushRaj-EEE/EV-Powertrain-Simulator",
+      "html_url": "https://github.com/PiyushRaj-EEE/EV-Powertrain-Simulator",
+      "description": "EV battery, motor, and controller simulation in MATLAB and Simulink",
+      "language": "MATLAB",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-10-19",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "swapnil3104/HEV-Simulink-DriveCycle-Analysis",
+      "html_url": "https://github.com/swapnil3104/HEV-Simulink-DriveCycle-Analysis",
+      "description": " Electric Vehicle simulation using MATLAB Simulink with UDDS and HWFET drive cycles.",
+      "language": "Unknown",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "license": "NOASSERTION",
+      "updated_at": "2026-08-12",
+      "topics": [],
+      "category": "HEV / FCEV Energy Management"
+    },
+    {
+      "full_name": "Ahmed-Mohsen-7/Car-Performance-Analysis-using-Simulink",
+      "html_url": "https://github.com/Ahmed-Mohsen-7/Car-Performance-Analysis-using-Simulink",
+      "description": "This repository contains simulink implementation of car performance analysis as a part of my work in  Electric Vehicle Rally (EVER 2020). The model calculates the powertrain performance, power distribution and power management in the car, using two different drive cycles made specifically for the competition track.",
+      "language": "Unknown",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2023-05-31",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "Albert-Saman/EV-Simulink-Project",
+      "html_url": "https://github.com/Albert-Saman/EV-Simulink-Project",
+      "description": "A MATLAB/Simulink simulation analyzing the energy efficiency of Electric Vehicle (EV) battery charging and regenerative braking systems. Developed for the Instruments & Measurements course at PSUT.",
+      "language": "MATLAB",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-03-31",
+      "topics": [
+        "electric-vehicles",
+        "energy-efficiency",
+        "matlab",
+        "regenerative-breaking",
+        "simulink"
+      ],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "Arani-Acharjee/HEMS-EV",
+      "html_url": "https://github.com/Arani-Acharjee/HEMS-EV",
+      "description": "Rule-Based Hybrid Energy Management System for Electric Vehicles using MATLAB, Simulink, Simscape Electrical, and Stateflow.",
+      "language": "Unknown",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "license": "MIT",
+      "updated_at": "2026-06-29",
+      "topics": [
+        "control-systems",
+        "electric-vehicles",
+        "energy-management-system",
+        "hybrid-energy-system",
+        "matlab",
+        "simscape-electrical",
+        "simulink",
+        "stateflow"
+      ],
+      "category": "Physical / Acausal (Simscape)"
+    },
+    {
+      "full_name": "AyushCodecom/EV-Powertrain-Simulation-MATLAB",
+      "html_url": "https://github.com/AyushCodecom/EV-Powertrain-Simulation-MATLAB",
+      "description": "MATLAB simulation of EV Powertrain with SOC estimation and Regenerative Braking.",
+      "language": "MATLAB",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-11-16",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "Bhavesh15EV/-EV-Motor-Controller-Dashboard",
+      "html_url": "https://github.com/Bhavesh15EV/-EV-Motor-Controller-Dashboard",
+      "description": "Open-source EV drivetrain simulation tool for analyzing motor and inverter losses across real drive cycles. Supports 3-phase and 6-phase PMSM systems with fully configurable vehicle GVW, aerodynamics, pole pairs, torque curves, and IGBT parameters \u2014 built for EV engineers and researchers.",
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-11-17",
+      "topics": [],
+      "category": "Motor Drive / Control"
+    },
+    {
+      "full_name": "Bruninho1223/ev-lap-time-simulator",
+      "html_url": "https://github.com/Bruninho1223/ev-lap-time-simulator",
+      "description": "Lap time simulator for a Formula Student Electric car \u2014 QSS + transient 4-DOF solvers, Magic Formula tyre model, electric powertrain with regen and battery SOC feedback, virtual 7-post rig. Verified against closed-form analytical solutions. Python / NumPy / SciPy.",
+      "language": "Python",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "license": "MIT",
+      "updated_at": "2026-11-11",
+      "topics": [
+        "electric-vehicle",
+        "formula-student",
+        "lap-time-simulation",
+        "magic-formula",
+        "motorsports",
+        "numpy",
+        "pacejka",
+        "python",
+        "race-engineering",
+        "scipy",
+        "simulation",
+        "telemetry",
+        "vehicle-dynamics"
+      ],
+      "category": "Backward-Facing / Quasi-Static"
+    },
+    {
+      "full_name": "colinjanisse-coder/FSAE-EV-FOC-Sim",
+      "html_url": "https://github.com/colinjanisse-coder/FSAE-EV-FOC-Sim",
+      "description": "Field-Oriented Control (FOC) simulation for the Windsor FSAE Electric Vehicle powertrain. Built in MATLAB/Simulink with LapSim data as the driving input.",
+      "language": "Unknown",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-10-09",
+      "topics": [],
+      "category": "Motor Drive / Control"
+    },
+    {
+      "full_name": "Dinulkar/BEV-Model-WLTP-with-PID",
+      "html_url": "https://github.com/Dinulkar/BEV-Model-WLTP-with-PID",
+      "description": "This project models a **Battery Electric Vehicle (BEV)** in **Simulink**, focusing on the powertrain dynamics and implementing a **PID controller** to follow the **WLTP driving cycle**.   The model includes simplified analytical equations representing the **motor**, **transmission**, and **load** dynamics.",
+      "language": "MATLAB",
+      "stargazers_count": 1,
+      "forks_count": 1,
+      "license": "MIT",
+      "updated_at": "2026-11-10",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "federicogiorgi-net/Transit-Simulations-Simulink",
+      "html_url": "https://github.com/federicogiorgi-net/Transit-Simulations-Simulink",
+      "description": " This repository contains two Simulink models that simulate vehicle dynamics, operations, and energy  for: Milano Bus Line 73 (Duomo \u2192 Linate) \u2014 articulated hybrid-electric bus with series architecture (IVECO Urbanway 18).   - Metro Line 4 (M4, Milan) \u2014 driverless metro train, including energy/adhesion and lateral dynamics on curved track.",
+      "language": "Unknown",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "license": "MIT",
+      "updated_at": "2026-03-23",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "GeeteShreyas/EV-Powertrain-Simulation",
+      "html_url": "https://github.com/GeeteShreyas/EV-Powertrain-Simulation",
+      "description": "MATLAB simulation of EV powertrain energy consumption and battery performance using the WLTC Class 3 driving cycle.",
+      "language": "MATLAB",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "license": "None",
+      "updated_at": "2026-11-21",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    },
+    {
+      "full_name": "anshika-lang/ev-powertrain-simulation",
+      "html_url": "https://github.com/anshika-lang/ev-powertrain-simulation",
+      "description": "Electric Vehicle Powertrain Simulation & Efficiency Analysis over WLTP, FTP-75, and US06 in MATLAB & Simulink.",
+      "language": "MATLAB",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "license": "MIT",
+      "updated_at": "2026-11-03",
+      "topics": [],
+      "category": "Forward-Facing BEV Powertrain"
+    }
+  ]
 }
