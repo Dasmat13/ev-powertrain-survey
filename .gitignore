@@ -1,0 +1,17 @@
+# MATLAB / Simulink
+*.asv
+*.slxc
+*.autosave
+slprj/
+*.mat
+*.log
+
+# Python / Environment
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# System / OS
+.DS_Store
+Thumbs.db

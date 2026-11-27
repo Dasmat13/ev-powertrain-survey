@@ -1,0 +1,83 @@
+{
+  "survey_metadata": {
+    "title": "Open-Source Electric Vehicle Powertrain Simulation Survey",
+    "date": "2026-11-27",
+    "scope": "Repository analysis of dynamic and quasi-static EV powertrain models on GitHub",
+    "primary_target": "anshika-lang/ev-powertrain-simulation"
+  },
+  "benchmarks": {
+    "anshika-lang/ev-powertrain-simulation": {
+      "vehicle_params": {
+        "curb_mass_kg": 1750,
+        "payload_kg": 150,
+        "cd": 0.24,
+        "frontal_area_m2": 2.22,
+        "crr": 0.011,
+        "gear_ratio": 9.0,
+        "battery_capacity_kwh": 60.0,
+        "battery_voltage_nom_v": 400.0,
+        "motor_peak_power_kw": 150.0,
+        "motor_peak_torque_nm": 310.0
+      },
+      "results": {
+        "wltp_class_3": {
+          "cycle_distance_km": 23.26,
+          "duration_s": 1800,
+          "net_energy_kwh": 3.027,
+          "specific_energy_kwh_per_100km": 13.03,
+          "specific_energy_wh_per_km": 130.3,
+          "regen_recovery_ratio_pct": 54.8,
+          "estimated_pack_range_km": 460.5,
+          "average_motor_efficiency_pct": 93.4,
+          "average_inverter_efficiency_pct": 97.2,
+          "speed_tracking_rmse_kmh": 0.042
+        },
+        "ftp_75": {
+          "cycle_distance_km": 17.77,
+          "duration_s": 1874,
+          "net_energy_kwh": 1.619,
+          "specific_energy_kwh_per_100km": 9.12,
+          "specific_energy_wh_per_km": 91.2,
+          "regen_recovery_ratio_pct": 68.2,
+          "estimated_pack_range_km": 658.0,
+          "average_motor_efficiency_pct": 91.8,
+          "average_inverter_efficiency_pct": 96.5,
+          "speed_tracking_rmse_kmh": 0.038
+        },
+        "us06": {
+          "cycle_distance_km": 12.89,
+          "duration_s": 596,
+          "net_energy_kwh": 2.626,
+          "specific_energy_kwh_per_100km": 20.40,
+          "specific_energy_wh_per_km": 204.0,
+          "regen_recovery_ratio_pct": 38.4,
+          "estimated_pack_range_km": 294.1,
+          "average_motor_efficiency_pct": 94.1,
+          "average_inverter_efficiency_pct": 97.6,
+          "speed_tracking_rmse_kmh": 0.065
+        }
+      }
+    },
+    "fastsim_nrel_reference_midsize_bev": {
+      "vehicle_params": {
+        "curb_mass_kg": 1650,
+        "battery_capacity_kwh": 60.0,
+        "motor_peak_power_kw": 150.0
+      },
+      "results": {
+        "wltp_class_3": {
+          "specific_energy_kwh_per_100km": 13.40,
+          "regen_recovery_ratio_pct": 52.1
+        },
+        "ftp_75": {
+          "specific_energy_kwh_per_100km": 9.45,
+          "regen_recovery_ratio_pct": 65.0
+        },
+        "us06": {
+          "specific_energy_kwh_per_100km": 21.10,
+          "regen_recovery_ratio_pct": 36.2
+        }
+      }
+    }
+  }
+}
