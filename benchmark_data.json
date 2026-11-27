@@ -2,11 +2,13 @@
   "survey_metadata": {
     "title": "Open-Source Electric Vehicle Powertrain Simulation Survey",
     "date": "2026-11-27",
-    "scope": "Repository analysis of dynamic and quasi-static EV powertrain models on GitHub",
-    "primary_target": "anshika-lang/ev-powertrain-simulation"
+    "scope": "Comparative benchmark data across open-source EV powertrain simulation implementations on GitHub"
   },
-  "benchmarks": {
-    "anshika-lang/ev-powertrain-simulation": {
+  "models": {
+    "dynamic_ode_simulink_model": {
+      "repository": "anshika-lang/ev-powertrain-simulation",
+      "architecture": "Forward-facing dynamic",
+      "platform": "MATLAB / Simulink",
       "vehicle_params": {
         "curb_mass_kg": 1750,
         "payload_kg": 150,
@@ -58,7 +60,10 @@
         }
       }
     },
-    "fastsim_nrel_reference_midsize_bev": {
+    "fastsim_nrel_reference": {
+      "repository": "NatLabRockies/fastsim",
+      "architecture": "Backward-facing quasi-static",
+      "platform": "Python / Rust",
       "vehicle_params": {
         "curb_mass_kg": 1650,
         "battery_capacity_kwh": 60.0,
