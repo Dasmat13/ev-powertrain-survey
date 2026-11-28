@@ -65,7 +65,7 @@ Models power flow across bi-directional mechanical, electrical, and thermal port
 | Subsystem | Low-Fidelity / Classroom | Mid-Fidelity / Analytical | High-Fidelity / Reference |
 | :--- | :--- | :--- | :--- |
 | **Motor & Inverter** | Flat efficiency (e.g. 85–90%) | Analytical copper (`k_cu * T_m^2`), iron (`k_fe1*w + k_fe2*w^2`), & inverter switching losses | Empirical 2D dynamometer efficiency maps or FOC d-q frame models |
-| **Battery Pack** | Coulomb counting (Ah) with static `V_oc` | 1-RC Thévenin ECM (`V_oc(SoC)`, `R0`, `R1 || C1`) | Multi-cell EKF state estimation + coupled liquid/air thermal networks |
+| **Battery Pack** | Coulomb counting (Ah) with static `V_oc` | 1-RC Thévenin ECM (`V_oc(SoC)`, `R0`, `R1 // C1`) | Multi-cell EKF state estimation + coupled liquid/air thermal networks |
 | **Regenerative Braking** | Fixed split or unconstrained power capture | Dynamic blending with low-speed cutoff (<8 km/h) & high-SoC tapering (>90%) | Torque vectoring + ABS/ESC slip arbitration |
 | **Drive Cycles** | Single synthetic ramp or UDDS | WLTP Class 3, FTP-75, US06, HWFET | Custom track telemetry (Formula Student / Eco-Marathon) |
 
@@ -135,3 +135,11 @@ Sorted by GitHub star count.
 1. **MATLAB/Simulink Dominance vs. Open Tooling:** 86% of surveyed repositories rely on MATLAB or Simulink files (including unclassified `.slx` repos). However, half of the dataset carries no license and many depend on paid toolboxes (Simscape Electrical/Driveline), limiting automated CI verification.
 2. **Binary `.slx` Versioning Bottlenecks:** Standard Simulink repositories commit binary `.slx` models, making code review and diffing impractical. Repositories built with pure `.m` numerical solvers, programmatic model builders, or Python/Rust scripts remain far easier to audit and reproduce.
 3. **Thermal & Degradation Gaps:** Only a small fraction of powertrain simulators couple electrical losses back into thermal cell temperature models or EKF state-of-health/SoC estimators; most treat internal resistance (`R0`) and ambient conditions as isothermal constants across single drive cycles.
+
+---
+
+## 7. Maintenance & Interactive Index
+
+* **Consistency check:** Run `python3 scripts/validate_survey.py` to verify counts, CSV/JSON parity, and Markdown table syntax.
+* **Refresh GitHub metadata:** Run `python3 scripts/validate_survey.py --refresh-github` (requires `gh` CLI) to update stars, forks, licenses, and timestamps in `benchmark_data.json` and `comparison_matrix.csv`.
+* **Filterable table:** Open [docs/index.html](./docs/index.html) via a local HTTP server or GitHub Pages to search and filter entries by category, language, or OSI license.

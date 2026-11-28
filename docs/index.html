@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EV Powertrain Simulation Survey (50 Repositories)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --chip: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header { margin-bottom: 20px; }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 0.92rem; }
+    .controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    label.toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    label.toggle input { width: auto; }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .stat-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .stat-pill strong { color: var(--text); }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      background: #172033;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    th:hover { color: var(--text); }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      background: var(--chip);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .desc { color: var(--muted); max-width: 460px; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    @media (max-width: 900px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Open-Source EV Powertrain Simulation Survey</h1>
+      <p class="subtitle">Filterable index of 50 GitHub repositories from <code>benchmark_data.json</code>.</p>
+    </header>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search repo, description, or topic..." />
+      <select id="category"><option value="">All Categories</option></select>
+      <select id="language"><option value="">All Languages</option></select>
+      <select id="license"><option value="">All Licenses</option></select>
+      <label class="toggle"><input id="osiOnly" type="checkbox" /> OSI license only</label>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="index">#</th>
+            <th data-sort="full_name">Repository</th>
+            <th data-sort="category">Category</th>
+            <th data-sort="language">Language</th>
+            <th data-sort="stargazers_count" class="num">Stars</th>
+            <th data-sort="forks_count" class="num">Forks</th>
+            <th data-sort="license">License</th>
+            <th data-sort="updated_at">Updated</th>
+            <th>Summary</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const NON_OSI = new Set(["None", "NOASSERTION"]);
+    const state = { repos: [], sortKey: "stargazers_count", sortAsc: false };
+
+    async function loadData() {
+      const urls = [
+        "../benchmark_data.json",
+        "./benchmark_data.json",
+        "https://raw.githubusercontent.com/Dasmat13/ev-powertrain-survey/main/benchmark_data.json"
+      ];
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) return await res.json();
+        } catch (_) {}
+      }
+      throw new Error("Could not load benchmark_data.json");
+    }
+
+    function populateSelect(id, values) {
+      const sel = document.getElementById(id);
+      values.sort().forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v;
+        opt.textContent = v;
+        sel.appendChild(opt);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const cat = document.getElementById("category").value;
+      const lang = document.getElementById("language").value;
+      const lic = document.getElementById("license").value;
+      const osiOnly = document.getElementById("osiOnly").checked;
+
+      const filtered = state.repos.filter(r => {
+        if (cat && r.category !== cat) return false;
+        if (lang && r.language !== lang) return false;
+        if (lic && r.license !== lic) return false;
+        if (osiOnly && NON_OSI.has(r.license)) return false;
+        if (q) {
+          const hay = `${r.full_name} ${r.description} ${(r.topics || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const va = a[state.sortKey];
+        const vb = b[state.sortKey];
+        const cmp = typeof va === "number" ? va - vb : String(va).localeCompare(String(vb));
+        return state.sortAsc ? cmp : -cmp;
+      });
+
+      const tbody = document.getElementById("tbody");
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td class="num">${r.index}</td>
+          <td><a href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener">${escapeHtml(r.full_name)}</a></td>
+          <td><span class="badge">${escapeHtml(r.category)}</span></td>
+          <td>${escapeHtml(r.language)}</td>
+          <td class="num">${r.stargazers_count}</td>
+          <td class="num">${r.forks_count}</td>
+          <td><span class="badge">${escapeHtml(r.license)}</span></td>
+          <td>${escapeHtml(r.updated_at)}</td>
+          <td class="desc">${escapeHtml(r.description)}</td>
+        </tr>
+      `).join("");
+
+      const totalStars = filtered.reduce((acc, r) => acc + r.stargazers_count, 0);
+      const nonMatlab = filtered.filter(r => !["MATLAB", "Unknown", "HTML"].includes(r.language)).length;
+      document.getElementById("stats").innerHTML = `
+        <span class="stat-pill">Showing <strong>${filtered.length}</strong> / ${state.repos.length} repos</span>
+        <span class="stat-pill">Total stars: <strong>${totalStars}</strong></span>
+        <span class="stat-pill">Python / Rust / C++ / TS: <strong>${nonMatlab}</strong></span>
+      `;
+    }
+
+    loadData().then(data => {
+      state.repos = data.repositories.map((r, i) => ({ ...r, index: i + 1 }));
+      populateSelect("category", [...new Set(state.repos.map(r => r.category))]);
+      populateSelect("language", [...new Set(state.repos.map(r => r.language))]);
+      populateSelect("license", [...new Set(state.repos.map(r => r.license))]);
+
+      ["search", "category", "language", "license", "osiOnly"].forEach(id => {
+        document.getElementById(id).addEventListener("input", render);
+        document.getElementById(id).addEventListener("change", render);
+      });
+
+      document.querySelectorAll("th[data-sort]").forEach(th => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.sort;
+          if (state.sortKey === key) state.sortAsc = !state.sortAsc;
+          else {
+            state.sortKey = key;
+            state.sortAsc = key === "index" || key === "full_name";
+          }
+          render();
+        });
+      });
+
+      render();
+    }).catch(err => {
+      document.getElementById("stats").textContent = err.message;
+    });
+  </script>
+</body>
+</html>
